@@ -321,7 +321,6 @@ export default function AccountClient({
       {/* MES PRODUITS */}
       <div className="mt-8 space-y-4">
         <h2 className="text-lg font-semibold">Mes produits</h2>
-
         {products.length === 0 ? (
           <p className="text-sm text-black">Tu n’as pas encore ajouté de produit.</p>
         ) : (
@@ -334,14 +333,21 @@ export default function AccountClient({
                 <Link href={`/products/${product.id}`} className="flex-1">
                   <p className="text-base font-semibold">{product.title}</p>
                   {product.description && (
-                    <p className="mt-1 text-sm text-black">
-                      {product.description}
-                    </p>
+                    <p className="mt-1 text-sm text-black">{product.description}</p>
                   )}
                   <p className="mt-2 text-sm font-medium">
                     {(product.priceCents / 100).toFixed(2)} €
                   </p>
                 </Link>
+
+                <div className="ml-auto flex gap-2">
+                  <Link
+                    href={`/account/products/${product.id}/edit`}
+                    className="rounded-xl bg-amber-500 px-3 py-2 text-white hover:bg-amber-700"
+                  >
+                    Modifier
+                  </Link>
+                </div>
 
                 <form action={deleteProduct} className="ml-auto">
                   <input type="hidden" name="productId" value={product.id} />
@@ -351,9 +357,7 @@ export default function AccountClient({
                 </form>
               </div>
 
-              <div className="mt-3 text-xs text-black">
-                Catégorie: {product.categoryName}
-              </div>
+              <div className="mt-3 text-xs text-black">Catégorie: {product.categoryName}</div>
             </div>
           ))
         )}
