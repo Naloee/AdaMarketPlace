@@ -8,12 +8,24 @@ import {
   serial,
   varchar,
   integer,
+  primaryKey,
+  
 } from "drizzle-orm/pg-core";
+
+import { users } from "../db/auth-schema";
+import {eq} from "drizzle-orm";
+import { headers } from "next/headers";
+import { db } from "./drizzle";
+import { auth } from "@/lib/auth";
+
+
 
 
 //
 // categories
 //
+
+
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
 
@@ -81,3 +93,28 @@ export const comments = pgTable("comments", {
 
   isDeleted: boolean("is_deleted").notNull().default(false),
 });
+
+
+export const favorites = pgTable("favorites",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.userId, table.productId] }),
+  })
+);
+
+
+
+
+
