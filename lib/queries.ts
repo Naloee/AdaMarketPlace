@@ -30,6 +30,7 @@ export const getProductsById = async (id: number) => {
       isPublished: products.isPublished,
       ownerId: products.ownerId,
       sellerName: users.name,
+      categoryId: products.categoryId,
       categoryName: categories.name,
     })
     .from(products)
